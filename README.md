@@ -70,3 +70,47 @@ Gerekli Python kütüphanelerini kurun (Install necessary Python libraries):
 ```bash
     pip install ultralytics opencv-python numpy
 ```
+
+## Kullanım (Usage)
+
+```bash
+python main.py
+```
+
+Varsayılan olarak `cv2.VideoCapture(0)` ile bilgisayarın kamerasını kullanır; farklı bir kaynak
+için `main.py` içindeki bu satırı bir video dosyası yolu veya RTSP adresiyle değiştirin.
+
+By default it reads from the local camera via `cv2.VideoCapture(0)`; change that line in
+`main.py` to a video file path or RTSP URL for a different source.
+
+### Masa alanlarını ayarlama (Configuring desk areas)
+
+Masa alanları `config.json` içinde, her masa için dört köşe koordinatı olarak tutulur:
+
+```json
+{
+  "Masa_1/Desk_1": [[166, 498], [395, 671], [859, 502], [615, 387]],
+  "Masa_2/Desk_2": [[648, 384], [869, 485], [1104, 398], [904, 328]]
+}
+```
+
+Dosya yoksa program varsayılan koordinatlarla yeni bir `config.json` oluşturur. Kendi
+kameranız için koordinatları görüntüdeki masa köşelerine göre güncelleyin.
+
+The desk areas live in `config.json` as four corner points per desk. If the file is missing,
+the program creates one with default coordinates — update them to match your camera view.
+
+### Ayarlar (Settings)
+
+| Değişken | Varsayılan | Açıklama |
+|---|---|---|
+| `CONF_THRESHOLD` | 0.40 | YOLO tespit güven eşiği (detection confidence threshold) |
+| `CONFIG_FILE` | `config.json` | Masa alanı yapılandırma dosyası (desk ROI configuration file) |
+
+## Model ağırlığı (Model weights)
+
+`main.py`, `YOLO("yolo11s.pt")` çağrısıyla modeli yükler. Ağırlık dosyası yoksa **Ultralytics
+otomatik olarak indirir**, bu yüzden depoda tutulmaz.
+
+`main.py` loads the model via `YOLO("yolo11s.pt")`. If the weight file is missing, **Ultralytics
+downloads it automatically**, so it is not kept in this repository.

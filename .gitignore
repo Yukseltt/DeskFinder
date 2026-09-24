@@ -10,3 +10,6 @@ __pycache__/
 
 # macOS sistem dosyası
 .DS_Storede
+# Model agirliklari - ultralytics otomatik indirir
+*.pt
+*.pth
